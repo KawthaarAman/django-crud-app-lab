@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gifts List</title>
+</head>
+<body>
+    <h1>All Gifts</h1>
+    <a href="/gifts/create/">+ Add New Gift</a> |
+    <a href="/flowers/">View Flowers</a>
+    <hr>
+
+    <ul>
+        {% for gift in gifts %}
+            <li>
+                <a href="/gifts/{{ gift.id }}/">{{ gift.name }}</a> - ${{ gift.price }}
+                (Paired with: {{ gift.flower.name }})
+            </li>
+        {% empty %}
+            <li>No gifts available yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

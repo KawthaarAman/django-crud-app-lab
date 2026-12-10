@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% if form.instance.id %}
+    <h1>Edit Flower</h1>
+    {% else %}
+    <h1>Create Flower</h1>
+    {% endif %}
+
+    <form method='post'>
+        {% csrf_token %}
+        {{form}}
+
+        {% if form.instance.id %}
+            <button>Edit Flower</button>
+        {% else %}
+            <button>Create</button>
+        {% endif %}
+    </form>
+{% endblock content %}

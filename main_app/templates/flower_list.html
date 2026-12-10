@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h1>Flower List</h1>
+
+    {% for one_flower in flowers %}
+        <p>{{one_flower.name}}</p>
+        <a href="/flowers/{{one_flower.id}}">See Details</a> 
+    {% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ gift.name }} Details</title>
+</head>
+<body>
+    <h1>{{ gift.name }}</h1>
+    <p><strong>Price:</strong> ${{ gift.price }}</p>
+    <p><strong>In Stock:</strong> {% if gift.in_stock %}Yes{% else %}No{% endif %}</p>
+    <p><strong>Paired Flower:</strong> <a href="/flowers/{{ gift.flower.id }}/">{{ gift.flower.name }}</a></p>
+
+    <hr>
+    <a href="/gifts/{{ gift.id }}/edit/">Edit Gift</a> |
+    <a href="/gifts/{{ gift.id }}/delete/">Delete Gift</a> |
+    <a href="/gifts/">Back to All Gifts</a>
+
+    <h3>Paired Gifts</h3>
+<ul>
+    {% for gift in flower.gifts.all %}
+        <li><a href="/gifts/{{ gift.id }}/">{{ gift.name }}</a> - ${{ gift.price }}</li>
+    {% empty %}
+        <li>No gifts paired with this flower yet.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>

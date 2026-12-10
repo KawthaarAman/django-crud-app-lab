@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gift Form</title>
+</head>
+<body>
+    <h1>Gift Form</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Gift</button>
+    </form>
+    <br>
+    <a href="/gifts/">Cancel</a>
+</body>
+</html>

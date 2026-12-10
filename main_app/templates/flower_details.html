@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Flower Details</h1>
+
+    <p>Name: {{flower.name}} {{flower.price}}</p>
+
+    {% if flower.is_best_seller %}
+        <p>This Flower is Best Seller</p>
+        {% else %}
+        <p>Not Best Seller Yet</p>
+    {% endif %}
+
+    <a href="/flowers/{{flower.id}}/edit">Edit Flower</a>
+
+    <form action="/flowers/{{flower.id}}/delete">
+        {% csrf_token %}
+        <button>Delete Flower</button>
+    </form>
+
+{% endblock content %}

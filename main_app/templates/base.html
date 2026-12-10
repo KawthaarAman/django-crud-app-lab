@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav>
+        <a href="/">Homepage</a>
+         {% if user.is_authenticated %}
+        <a href="/flowers">Flowers</a>
+        <a href="/flowers/create">Create Flowers</a>
+        <a href="/gifts">Gifts</a>
+        <a href="/gifts/create">Create Gifts</a>
+        <span>{{user.username}}</span>
+        <form method='post' action="/auth/logout/">
+            {% csrf_token %}
+            <button>Logout</button>
+        </form>
+        {% else %}
+        <a href="/auth/sign-up/">Sign Up</a>
+        <a href="/auth/login/">Login</a>
+        {% endif %}
+
+    </nav>
+
+    {% block content %}{% endblock content %}
+</body>
+</html>
